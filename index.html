@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Welcome to Niagara | Your Digital Guest Guide</title>
+  <meta name="description" content="Your complete guide to dining, wineries, activities, and nightlife in the Niagara Falls region.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAF8F5;
+      color: #2C2C2C;
+      -webkit-font-smoothing: antialiased;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    a { text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(165deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 70px 28px 55px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 18px; right: 18px; bottom: 18px;
+      border: 1px solid rgba(196,163,90,0.15);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: #C4A35A;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-line {
+      width: 50px;
+      height: 1.5px;
+      background: #C4A35A;
+      margin: 18px auto;
+    }
+    .hero-location {
+      font-size: 14px;
+      color: #C4A35A;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 22px;
+      line-height: 1.7;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Sections */
+    section { padding: 0 22px 34px; }
+    .section-img {
+      width: calc(100% + 44px);
+      margin-left: -22px;
+      height: 200px;
+      object-fit: cover;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: #999;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .section-bar {
+      width: 40px;
+      height: 2px;
+      border-radius: 1px;
+      margin-bottom: 10px;
+    }
+
+    /* Venue cards */
+    .venue {
+      padding: 18px 0;
+      border-bottom: 1px solid #E8E4DC;
+    }
+    .venue:last-child { border-bottom: none; }
+    .venue-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .venue-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .venue-tip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .venue-addr {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .venue-addr span { text-decoration: underline; text-decoration-color: #ccc; }
+    .venue-phone {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* Essentials */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid #f0ede6;
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: #888; font-weight: 500; }
+    .info-value { color: #2C2C2C; font-weight: 600; }
+
+    /* Emergency */
+    .emergency {
+      background: #FDF0EC;
+      border-radius: 12px;
+      padding: 18px;
+      border-left: 3px solid #E07A5F;
+      margin-bottom: 16px;
+    }
+    .emergency-title { font-size: 13px; font-weight: 700; color: #E07A5F; margin-bottom: 8px; }
+
+    /* Tip box */
+    .tip-box {
+      background: #F5EFE0;
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 3px solid #C4A35A;
+      margin: 0 22px 34px;
+    }
+    .tip-label { font-size: 12px; font-weight: 700; color: #8B6914; margin-bottom: 4px; }
+    .tip-text { font-size: 12px; color: #777; line-height: 1.5; font-style: italic; }
+
+    /* Rules */
+    .rule {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .rule-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #E8F0E8;
+      color: #6B8E6B;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .rule span { font-size: 13px; color: #555; }
+
+    /* Seasons */
+    .season {
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .season-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .season-emoji { font-size: 22px; }
+    .season-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .season-months { font-size: 11px; color: #999; }
+    .season-tip {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 7px;
+    }
+    .season-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    .season-tip span { font-size: 13px; color: #555; line-height: 1.45; }
+
+    /* Checkout */
+    .check-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f2ec;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1.5px solid #6B8E6B;
+      flex-shrink: 0;
+    }
+    .check-item span { font-size: 13px; color: #555; }
+
+    /* Review CTA */
+    .review-section { text-align: center; padding: 24px 0; }
+    .review-btn {
+      display: inline-block;
+      background: #6B8E6B;
+      color: #fff;
+      padding: 13px 30px;
+      border-radius: 28px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer { text-align: center; padding: 34px 0 20px; }
+    .footer-msg {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #6B8E6B;
+      line-height: 1.6;
+    }
+
+    /* Nav */
+    .nav-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      color: #C4A35A;
+      border: 2px solid #C4A35A;
+      font-size: 20px;
+      z-index: 1000;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-menu {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #1a1a2e;
+      border-radius: 14px;
+      padding: 10px 0;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      border: 1px solid rgba(196,163,90,0.15);
+      min-width: 190px;
+      display: none;
+    }
+    .nav-menu.open { display: block; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      color: #ccc;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(196,163,90,0.08); color: #C4A35A; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<button class="nav-btn" onclick="toggleNav()">☰</button>
+<div class="nav-menu" id="navMenu">
+  <button class="nav-item" onclick="go('hero')">🏡 Welcome</button>
+  <button class="nav-item" onclick="go('essentials')">🔑 Essentials</button>
+  <button class="nav-item" onclick="go('fine-dining')">🍽️ Fine Dining</button>
+  <button class="nav-item" onclick="go('casual')">🍔 Casual</button>
+  <button class="nav-item" onclick="go('coffee')">☕ Coffee</button>
+  <button class="nav-item" onclick="go('wineries')">🍷 Wineries</button>
+  <button class="nav-item" onclick="go('activities')">🎯 Things to Do</button>
+  <button class="nav-item" onclick="go('nightlife')">🌙 Nightlife</button>
+  <button class="nav-item" onclick="go('seasonal')">🍂 Seasonal</button>
+  <button class="nav-item" onclick="go('checkout')">✅ Check Out</button>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-label">Welcome to our home</div>
+  <h1>[Your Property Name]</h1>
+  <div class="hero-line"></div>
+  <div class="hero-location">Niagara Falls, Ontario</div>
+  <div class="hero-sub">Your complete guide to the best food, wine, attractions, and experiences in the Niagara region.</div>
+</div>
+
+<!-- ESSENTIALS -->
+<section id="essentials" style="padding-top:34px;">
+  <div class="section-title" style="color:#2C2C2C;">Quick Essentials</div>
+  <div class="section-bar" style="background:#C4A35A;"></div>
+
+  <div class="card">
+    <div class="info-row"><span class="info-label">WiFi Network</span><span class="info-value">[Your WiFi Name]</span></div>
+    <div class="info-row"><span class="info-label">WiFi Password</span><span class="info-value">[Your Password]</span></div>
+    <div class="info-row"><span class="info-label">Check-In</span><span class="info-value">3:00 PM</span></div>
+    <div class="info-row"><span class="info-label">Check-Out</span><span class="info-value">11:00 AM</span></div>
+    <div class="info-row"><span class="info-label">Lock Code</span><span class="info-value">[Your Code]</span></div>
+    <div class="info-row"><span class="info-label">Parking</span><span class="info-value">[Instructions]</span></div>
+  </div>
+
+  <div class="emergency">
+    <div class="emergency-title">Emergency Contacts</div>
+    <p style="font-size:13px;color:#555;margin-bottom:4px;">Emergency: <strong>911</strong></p>
+    <p style="font-size:12px;color:#777;margin-bottom:4px;">Greater Niagara General Hospital</p>
+    <a href="tel:9053784647" style="font-size:12px;color:#E07A5F;">📞 (905) 378-4647</a>
+    <p style="font-size:12px;color:#999;margin-top:2px;">5546 Portage Rd, Niagara Falls</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">House Rules</div>
+    <div class="rule"><div class="rule-num">1</div><span>No smoking inside the property</span></div>
+    <div class="rule"><div class="rule-num">2</div><span>No parties without prior approval</span></div>
+    <div class="rule"><div class="rule-num">3</div><span>Quiet hours: 10 PM – 8 AM</span></div>
+    <div class="rule"><div class="rule-num">4</div><span>Maximum [X] guests overnight</span></div>
+    <div class="rule"><div class="rule-num">5</div><span>Please remove shoes at the door</span></div>
+    <div class="rule"><div class="rule-num">6</div><span>Report any damage — accidents happen!</span></div>
+  </div>
+</section>
+
+<!-- FINE DINING -->
+<section id="fine-dining">
+  <img class="section-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=400&fit=crop" alt="Fine Dining">
+  <div class="section-title" style="color:#722F37;">Fine Dining</div>
+  <div class="section-sub">Niagara's best tables for a special evening</div>
+  <div class="section-bar" style="background:#722F37;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#722F37;">AG Inspired Cuisine</div>
+    <div class="venue-desc">Award-winning farm-to-table fine dining inside the Sterling Inn & Spa. Seasonal tasting menus using ingredients from their own farm. Intimate atmosphere with live weekend music.</div>
+    <div class="venue-tip" style="background:rgba(114,47,55,0.08);color:#722F37;">Reservations recommended</div><br>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5195+Magdalen+St+Niagara+Falls+ON" target="_blank">📍 <span>5195 Magdalen St, Niagara Falls, ON L2G 3S6</span></a>
+    <a class="venue-phone" href="tel:2892920005">📞 (289) 292-0005</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#722F37;">Weinkeller Restaurant</div>
+    <div class="venue-desc">Hidden gem just off Clifton Hill. Cozy wine cellar bistro that crafts its own wines on-site. Prix fixe menus at $45 (3 courses) or $55 (4 courses). The fried goat cheese is legendary.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5633+Victoria+Ave+Niagara+Falls+ON" target="_blank">📍 <span>5633 Victoria Ave, Niagara Falls, ON L2G 3N5</span></a>
+    <a class="venue-phone" href="tel:2892964667">📞 (289) 296-4667</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#722F37;">Ponte Vecchio</div>
+    <div class="venue-desc">Upscale Italian dining inside the Fallsview Casino Resort. Old-world ambiance, award-winning wine list, and handmade pastas. Free self-parking when you dine.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=6380+Fallsview+Blvd+Niagara+Falls+ON" target="_blank">📍 <span>6380 Fallsview Blvd, Niagara Falls, ON L2G 7X5</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#722F37;">Skylon Tower Revolving Dining Room</div>
+    <div class="venue-desc">Fine dining 775 feet above the Falls with 360-degree views. The restaurant completes one full rotation per hour. Perfect for a special occasion.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5200+Robinson+St+Niagara+Falls+ON" target="_blank">📍 <span>5200 Robinson St, Niagara Falls, ON L2G 2A3</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#722F37;">Trius Winery Restaurant</div>
+    <div class="venue-desc">Beautiful estate in wine country with a highly rated restaurant. Known for sparkling wines and seasonal menus. The vineyard patio is spectacular in summer.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=1249+Niagara+Stone+Rd+Niagara-on-the-Lake+ON" target="_blank">📍 <span>1249 Niagara Stone Rd, Niagara-on-the-Lake, ON</span></a>
+  </div>
+</section>
+
+<!-- CASUAL -->
+<section id="casual">
+  <img class="section-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=400&fit=crop" alt="Casual Dining">
+  <div class="section-title" style="color:#E07A5F;">Casual & Family</div>
+  <div class="section-sub">Relaxed spots for every appetite</div>
+  <div class="section-bar" style="background:#E07A5F;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#E07A5F;">Napoli Ristorante & Pizzeria</div>
+    <div class="venue-desc">Local favourite for authentic Italian. Wood-fired pizzas, handmade pastas, and generous portions. Always busy on weekends.</div>
+    <div class="venue-tip" style="background:rgba(224,122,95,0.08);color:#E07A5F;">Reservations encouraged on weekends</div><br>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5485+Ferry+St+Niagara+Falls+ON" target="_blank">📍 <span>5485 Ferry St, Niagara Falls, ON L2G 1S9</span></a>
+    <a class="venue-phone" href="tel:9053563345">📞 (905) 356-3345</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#E07A5F;">The Blind Pig</div>
+    <div class="venue-desc">Laid-back gastropub with craft cocktails, elevated pub fare, and a great patio. Known for creative burgers and local beer.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4915+Clifton+Hill+Niagara+Falls+ON" target="_blank">📍 <span>4915-A Clifton Hill, Niagara Falls, ON L2G 3K7</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#E07A5F;">Paris Crepes Cafe</div>
+    <div class="venue-desc">Charming French-style creperie. Sweet and savoury crepes, fresh salads, and excellent espresso. A lovely brunch option.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4613+Queen+St+Niagara+Falls+ON" target="_blank">📍 <span>4613 Queen St, Niagara Falls, ON L2E 2L7</span></a>
+    <a class="venue-phone" href="tel:2892964218">📞 (289) 296-4218</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#E07A5F;">Mick & Angelo's Eatery & Bar</div>
+    <div class="venue-desc">Reliable casual dining with a massive menu — steaks, pasta, burgers, salads. Great for families and larger groups.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=7600+Lundys+Ln+Niagara+Falls+ON" target="_blank">📍 <span>7600 Lundy's Ln, Niagara Falls, ON L2H 1G8</span></a>
+    <a class="venue-phone" href="tel:9053576543">📞 (905) 357-6543</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#E07A5F;">Doc Magilligan's Irish Pub</div>
+    <div class="venue-desc">Authentic Irish pub with live music, a huge whisky selection, and warm atmosphere. Great Guinness and hearty comfort food.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=6400+Lundys+Ln+Niagara+Falls+ON" target="_blank">📍 <span>6400 Lundy's Ln, Niagara Falls, ON L2G 1T6</span></a>
+  </div>
+</section>
+
+<!-- COFFEE -->
+<section id="coffee">
+  <img class="section-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=400&fit=crop" alt="Coffee">
+  <div class="section-title" style="color:#8B6914;">Coffee & Brunch</div>
+  <div class="section-sub">Start your morning right</div>
+  <div class="section-bar" style="background:#8B6914;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#8B6914;">Mr. Cappuccino Coffee</div>
+    <div class="venue-desc">The best independent coffee shop in the Falls. Excellent espresso, fresh pastries, and biscotti. A welcome break from chain coffee.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4632+Victoria+Ave+Niagara+Falls+ON" target="_blank">📍 <span>4632 Victoria Ave, Niagara Falls, ON L2E 4B7</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#8B6914;">Hummingbird Coffee Co.</div>
+    <div class="venue-desc">Small-batch roastery serving single-origin beans from Peru. Also a bakery and brunch spot. Sustainability-focused and locally loved.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=3521+Portage+Rd+Niagara+Falls+ON" target="_blank">📍 <span>3521 Portage Rd, Niagara Falls, ON L2J 2K5</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#8B6914;">Cafe Dalbodre</div>
+    <div class="venue-desc">Korean-inspired cafe with bingsu (shaved ice), mochi bread, and specialty teas. A totally different cafe experience in Niagara.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=Cafe+Dalbodre+Niagara+Falls+ON" target="_blank">📍 <span>Victoria Ave area, Niagara Falls, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#8B6914;">SPoT Cafe</div>
+    <div class="venue-desc">Great for coffee flights, light bites, and a cozy atmosphere. Popular with locals looking for quality coffee.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=SPoT+Cafe+Niagara+Falls+ON" target="_blank">📍 <span>Niagara Falls, ON</span></a>
+  </div>
+</section>
+
+<!-- TIP -->
+<div class="tip-box">
+  <div class="tip-label">💡 Insider Tip</div>
+  <div class="tip-text">Skip the Starbucks on Clifton Hill. Walk 5 minutes to Victoria Ave for real coffee at half the tourist-area price.</div>
+</div>
+
+<!-- WINERIES -->
+<section id="wineries">
+  <img class="section-img" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&h=400&fit=crop" alt="Wineries">
+  <div class="section-title" style="color:#C4A35A;">Wineries & Tasting Rooms</div>
+  <div class="section-sub">15–25 min drive to Niagara-on-the-Lake wine country</div>
+  <div class="section-bar" style="background:#C4A35A;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#C4A35A;">Peller Estates Winery</div>
+    <div class="venue-desc">One of Canada's most awarded wineries. Don't miss the 10Below Icewine Lounge — a room made of 13,607 kg of ice at -10°C. Full restaurant with vineyard views.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=290+John+St+E+Niagara-on-the-Lake+ON" target="_blank">📍 <span>290 John St E, Niagara-on-the-Lake, ON</span></a>
+    <a class="venue-phone" href="tel:9054684678">📞 (905) 468-4678</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#C4A35A;">Inniskillin Wines</div>
+    <div class="venue-desc">The first winery licensed in Ontario since prohibition. World-famous for Icewine. Beautiful grounds with the historic Brae Burn Barn tasting room.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=1499+Line+3+Niagara-on-the-Lake+ON" target="_blank">📍 <span>1499 Line 3, Niagara-on-the-Lake, ON L0S 1J0</span></a>
+    <a class="venue-phone" href="tel:9054682187">📞 (905) 468-2187</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#C4A35A;">Wayne Gretzky Estates</div>
+    <div class="venue-desc">Wine, whisky, and beer all in one spot. Fun, casual tastings and a great patio. Perfect when your group can't agree on wine vs. spirits.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=1219+Niagara+Stone+Rd+Niagara-on-the-Lake+ON" target="_blank">📍 <span>1219 Niagara Stone Rd, Niagara-on-the-Lake, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#C4A35A;">Ravine Vineyard Estate Winery</div>
+    <div class="venue-desc">Farm-to-table dining in a gorgeous rustic setting. Summer weekends feature a wood-fired pizza oven. One of the most scenic experiences.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=1366+York+Rd+St+Davids+ON" target="_blank">📍 <span>1366 York Rd, St. Davids, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#C4A35A;">Two Sisters Vineyards</div>
+    <div class="venue-desc">Stunning Tuscan-inspired architecture and premium wines. Their restaurant, Kitchen76, is one of the top dining experiences in wine country.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=240+John+St+E+Niagara-on-the-Lake+ON" target="_blank">📍 <span>240 John St E, Niagara-on-the-Lake, ON</span></a>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <img class="section-img" src="https://images.unsplash.com/photo-1489447068241-b3490214e879?w=800&h=400&fit=crop" alt="Niagara Falls">
+  <div class="section-title" style="color:#6B8E6B;">Things to Do</div>
+  <div class="section-sub">Must-see attractions and hidden gems</div>
+  <div class="section-bar" style="background:#6B8E6B;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Niagara City Cruises (Hornblower)</div>
+    <div class="venue-desc">THE signature Niagara experience. A 20-minute boat ride right to the base of Horseshoe Falls. You will get soaked — and love it. Runs May–November.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5920+Niagara+Pkwy+Niagara+Falls+ON" target="_blank">📍 <span>5920 Niagara Pkwy, Niagara Falls, ON L2E 6X8</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Journey Behind the Falls</div>
+    <div class="venue-desc">Walk through tunnels carved behind the Horseshoe Falls. Step out onto an observation deck at the base. Absolutely breathtaking.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=6650+Niagara+Pkwy+Niagara+Falls+ON" target="_blank">📍 <span>6650 Niagara Pkwy, Niagara Falls, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Skylon Tower Observation Deck</div>
+    <div class="venue-desc">Ride the Yellow Bug elevator 775 feet up for panoramic views of both falls, the city, and on clear days — all the way to Toronto.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5200+Robinson+St+Niagara+Falls+ON" target="_blank">📍 <span>5200 Robinson St, Niagara Falls, ON L2G 2A3</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Butterfly Conservatory</div>
+    <div class="venue-desc">Over 2,000 butterflies from around the world in a lush tropical garden. Peaceful, beautiful, and perfect for all ages.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=2565+Niagara+Pkwy+Niagara+Falls+ON" target="_blank">📍 <span>2565 Niagara Pkwy, Niagara Falls, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Whirlpool Aero Car</div>
+    <div class="venue-desc">A cable car ride over the Niagara Whirlpool — one of the most dramatic natural whirlpools in the world. A unique perspective most visitors miss.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=3850+Niagara+Pkwy+Niagara+Falls+ON" target="_blank">📍 <span>3850 Niagara Pkwy, Niagara Falls, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">White Water Walk</div>
+    <div class="venue-desc">Boardwalk along the Niagara River rapids. Dramatic Class 6 whitewater just metres away. A thrilling perspective on the river's power.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4330+Niagara+Pkwy+Niagara+Falls+ON" target="_blank">📍 <span>4330 Niagara Pkwy, Niagara Falls, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Niagara-on-the-Lake</div>
+    <div class="venue-desc">Charming historic town 20 min away. Boutique shops, Shaw Festival theatre (April–November), lakefront parks, and world-class wineries. Worth a full day.</div>
+    <div class="venue-tip" style="background:rgba(107,142,107,0.08);color:#6B8E6B;">20 minute drive</div><br>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=Niagara-on-the-Lake+ON" target="_blank">📍 <span>Niagara-on-the-Lake, ON</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#6B8E6B;">Outlet Collection at Niagara</div>
+    <div class="venue-desc">Over 100 outlet stores including Nike, Coach, Kate Spade, and more. About 10 minutes from the Falls.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=300+Taylor+Rd+Niagara-on-the-Lake+ON" target="_blank">📍 <span>300 Taylor Rd, Niagara-on-the-Lake, ON L0S 1J0</span></a>
+  </div>
+</section>
+
+<!-- NIGHTLIFE -->
+<section id="nightlife">
+  <img class="section-img" src="https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=800&h=400&fit=crop" alt="Nightlife">
+  <div class="section-title" style="color:#1B2A4A;">Nightlife</div>
+  <div class="section-sub">After dark in Niagara · Legal drinking age: 19+</div>
+  <div class="section-bar" style="background:#1B2A4A;"></div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#1B2A4A;">Fallsview Casino Resort</div>
+    <div class="venue-desc">200,000 sq ft of gaming — slots, table games, poker rooms. Plus restaurants, bars, and live entertainment at the OLG Stage. Must be 19+.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=6380+Fallsview+Blvd+Niagara+Falls+ON" target="_blank">📍 <span>6380 Fallsview Blvd, Niagara Falls, ON L2G 7X5</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#1B2A4A;">Casino Niagara</div>
+    <div class="venue-desc">More intimate casino with 95,000 sq ft of gaming, LEV2L Sports Bar, and regular live entertainment. Open 24/7. Must be 19+.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=5705+Falls+Ave+Niagara+Falls+ON" target="_blank">📍 <span>5705 Falls Ave, Niagara Falls, ON L2E 6T3</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#1B2A4A;">Yuk Yuk's Comedy Club</div>
+    <div class="venue-desc">Weekly comedy shows featuring local and touring stand-up comics. Great date night. Check showtimes — shows range from family-friendly to adults-only.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=6455+Fallsview+Blvd+Niagara+Falls+ON" target="_blank">📍 <span>6455 Fallsview Blvd, Niagara Falls, ON L2G 3V9</span></a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#1B2A4A;">Mojito House</div>
+    <div class="venue-desc">Niagara's most popular Latin dance bar. DJs, salsa nights, craft mojitos. Voted #1 bar/club in Niagara Falls multiple years.</div>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4030+Montrose+Rd+Niagara+Falls+ON" target="_blank">📍 <span>4030 Montrose Rd, Niagara Falls, ON</span></a>
+    <a class="venue-phone" href="tel:9053543111">📞 (905) 354-3111</a>
+  </div>
+
+  <div class="venue">
+    <div class="venue-name" style="color:#1B2A4A;">The Beer Garden</div>
+    <div class="venue-desc">Outdoor karaoke and dancing on Clifton Hill. Open May–October. Lively, loud, and a guaranteed good time for groups.</div>
+    <div class="venue-tip" style="background:rgba(27,42,74,0.08);color:#1B2A4A;">Seasonal: May – October</div><br>
+    <a class="venue-addr" href="https://www.google.com/maps/search/?api=1&query=4960+Clifton+Hill+Niagara+Falls+ON" target="_blank">📍 <span>4960 Clifton Hill, Niagara Falls, ON L2G 3N4</span></a>
+  </div>
+</section>
+
+<!-- SEASONAL -->
+<section id="seasonal">
+  <div class="section-title" style="color:#C4A35A;">Seasonal Tips</div>
+  <div class="section-sub">Make the most of every season</div>
+  <div class="section-bar" style="background:#C4A35A;"></div>
+
+  <div class="season" style="background:#E8F0E8;">
+    <div class="season-header">
+      <div class="season-emoji">☀️</div>
+      <div><div class="season-name" style="color:#6B8E6B;">Summer</div><div class="season-months">June – August</div></div>
+    </div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Falls Fireworks on select evenings — free!</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Hornblower sunset cruises are magical</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Hit wineries early to avoid afternoon crowds</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Port Dalhousie beach is 20 min away</span></div>
+  </div>
+
+  <div class="season" style="background:#FDF0EC;">
+    <div class="season-header">
+      <div class="season-emoji">🍂</div>
+      <div><div class="season-name" style="color:#E07A5F;">Fall</div><div class="season-months">Sept – Nov</div></div>
+    </div>
+    <div class="season-tip"><div class="season-dot" style="background:#E07A5F;"></div><span>Peak wine harvest — book tastings in advance</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#E07A5F;"></div><span>Niagara Glen trails are stunning with fall colours</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#E07A5F;"></div><span>Fewer crowds, better restaurant availability</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#E07A5F;"></div><span>Grape & Wine Festival in St. Catharines</span></div>
+  </div>
+
+  <div class="season" style="background:#E8ECF2;">
+    <div class="season-header">
+      <div class="season-emoji">❄️</div>
+      <div><div class="season-name" style="color:#1B2A4A;">Winter</div><div class="season-months">Dec – March</div></div>
+    </div>
+    <div class="season-tip"><div class="season-dot" style="background:#1B2A4A;"></div><span>Winter Festival of Lights along Niagara Pkwy</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#1B2A4A;"></div><span>Frozen mist on the falls is otherworldly</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#1B2A4A;"></div><span>Icewine season at the wineries</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#1B2A4A;"></div><span>Indoor: casinos, Bird Kingdom, IMAX</span></div>
+  </div>
+
+  <div class="season" style="background:#E8F0E8;">
+    <div class="season-header">
+      <div class="season-emoji">🌸</div>
+      <div><div class="season-name" style="color:#6B8E6B;">Spring</div><div class="season-months">April – May</div></div>
+    </div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Cherry blossoms and gardens come alive</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Shaw Festival begins in NOTL</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Great winery visits before summer crowds</span></div>
+    <div class="season-tip"><div class="season-dot" style="background:#6B8E6B;"></div><span>Hiking trails reopen with fresh scenery</span></div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout">
+  <div class="section-title" style="color:#6B8E6B;">Before You Leave</div>
+  <div class="section-bar" style="background:#6B8E6B;"></div>
+
+  <div class="card">
+    <div class="check-item"><div class="check-box"></div><span>Strip beds and leave linens in hamper</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Start the dishwasher if dishes are dirty</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Take out garbage and recycling</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Turn off all lights, fans, and TV</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Close and lock all windows</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Set thermostat to [X] degrees</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Lock the door behind you</span></div>
+    <div class="check-item"><div class="check-box"></div><span>Let us know you've checked out</span></div>
+  </div>
+
+  <div class="review-section">
+    <div style="width:1px;height:30px;background:#C4A35A;margin:0 auto 22px;"></div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:24px;color:#2C2C2C;margin-bottom:10px;">Loved Your Stay?</h3>
+    <p style="font-size:13px;color:#888;line-height:1.5;margin-bottom:22px;">We'd truly appreciate a review! It helps us<br>welcome more amazing guests like you.</p>
+    <a class="review-btn" href="#">Leave a Review on Airbnb</a>
+  </div>
+
+  <div class="footer">
+    <div style="width:30px;height:1px;background:#C4A35A;margin:0 auto 6px;"></div>
+    <div style="width:4px;height:4px;border-radius:50%;background:#C4A35A;margin:0 auto 18px;"></div>
+    <div class="footer-msg">Thank you for staying with us.<br>We hope Niagara stole a piece of your heart.</div>
+    <p style="font-size:10px;color:#bbb;margin-top:18px;">[Your Property Name] · Niagara Falls, Ontario</p>
+    <p style="font-size:9px;color:#ccc;margin-top:6px;line-height:1.5;">Hours and availability may change. We recommend calling ahead.</p>
+  </div>
+</section>
+
+<script>
+function toggleNav() {
+  document.getElementById('navMenu').classList.toggle('open');
+  const btn = document.querySelector('.nav-btn');
+  btn.textContent = document.getElementById('navMenu').classList.contains('open') ? '✕' : '☰';
+}
+function go(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('navMenu').classList.remove('open');
+  document.querySelector('.nav-btn').textContent = '☰';
+}
+</script>
+
+</body>
+</html>
